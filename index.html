@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Conditionals · лесной тренажёр</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #e7f0e6;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family:
+          "Segoe UI",
+          Roboto,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        padding: 16px;
+        margin: 0;
+      }
+
+      .animal-card {
+        max-width: 700px;
+        width: 100%;
+        background: #fcf9f2;
+        background-image: radial-gradient(
+          circle at 10% 20%,
+          #f5efe4 0%,
+          #ede6d7 100%
+        );
+        border-radius: 64px 64px 48px 48px;
+        padding: 28px 24px 32px;
+        box-shadow:
+          0 20px 40px rgba(60, 45, 30, 0.2),
+          0 8px 16px rgba(0, 0, 0, 0.08);
+        position: relative;
+        transition: 0.2s;
+        border: 2px solid #dacbb4;
+      }
+
+      .animal-card::before,
+      .animal-card::after {
+        content: "🐾";
+        position: absolute;
+        font-size: 2.4rem;
+        opacity: 0.2;
+        transform: rotate(-15deg);
+      }
+      .animal-card::before {
+        top: -10px;
+        left: 10px;
+      }
+      .animal-card::after {
+        bottom: -10px;
+        right: 10px;
+        transform: rotate(160deg);
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+
+      .timer-box {
+        background: #d9cfb8;
+        padding: 6px 18px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+        color: #2f3e2b;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .progress-text {
+        font-weight: 500;
+        color: #3e4d3a;
+        background: #e7ddd0;
+        padding: 6px 18px;
+        border-radius: 40px;
+        font-size: 1rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        font-weight: 600;
+        color: #2e4d2b;
+        margin: 0 0 12px 0;
+        letter-spacing: -0.5px;
+        background: #dacbb4;
+        display: inline-block;
+        padding: 0 24px 0 20px;
+        border-radius: 40px 8px 8px 40px;
+        line-height: 1.6;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.04);
+      }
+
+      .rule-box {
+        background: #e9dfd0;
+        padding: 16px 18px;
+        border-radius: 28px;
+        margin-bottom: 24px;
+        font-size: 0.98rem;
+        line-height: 1.6;
+        color: #1e2f1c;
+        border-left: 6px solid #7b8f6b;
+        box-shadow: inset 0 2px 6px rgba(90, 70, 40, 0.06);
+      }
+      .rule-box p {
+        margin: 6px 0;
+      }
+      .rule-box strong {
+        color: #3a5f32;
+      }
+
+      .question-card {
+        background: #fcf8f0;
+        border-radius: 40px;
+        padding: 24px 18px 20px;
+        box-shadow:
+          0 8px 0 #c9b89e,
+          0 12px 28px rgba(60, 45, 30, 0.12);
+        border: 1px solid #dacbb4;
+        margin-bottom: 12px;
+      }
+
+      .sentence {
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: #1e2b1a;
+        margin: 0 0 18px 0;
+        word-break: break-word;
+        padding: 0 6px;
+      }
+      .sentence .blank {
+        display: inline-block;
+        min-width: 100px;
+        border-bottom: 3px dashed #6d7f5e;
+        margin: 0 4px;
+        padding: 0 4px;
+        color: #2b4a26;
+        font-weight: 600;
+      }
+      .animal-icon {
+        display: inline-block;
+        font-size: 1.8rem;
+        margin: 0 4px;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        vertical-align: middle;
+      }
+
+      .listen-btn {
+        background: #d9d0bd;
+        border: none;
+        border-radius: 60px;
+        font-size: 1.9rem;
+        padding: 4px 18px 4px 16px;
+        cursor: pointer;
+        box-shadow: 0 3px 0 #b09b82;
+        transition: 0.05s linear;
+        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        color: #2b3f26;
+        border: 1px solid #b8a88e;
+      }
+      .listen-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 0px 0 #b09b82;
+      }
+
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 16px 0 18px;
+        justify-content: center;
+      }
+
+      .option-btn {
+        flex: 1 1 120px;
+        min-width: 100px;
+        background: #f0eadc;
+        border: 2px solid #b9aa92;
+        border-radius: 80px;
+        padding: 14px 6px;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: #1f2f1b;
+        box-shadow: 0 4px 0 #a09078;
+        cursor: pointer;
+        transition: 0.04s linear;
+        text-align: center;
+        letter-spacing: 0.3px;
+        touch-action: manipulation;
+        min-height: 60px;
+      }
+      .option-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 0px 0 #a09078;
+      }
+      .option-btn.correct {
+        background: #b1d8a8;
+        border-color: #37833b;
+        box-shadow: 0 4px 0 #1f6423;
+      }
+      .option-btn.wrong {
+        background: #f4b8b8;
+        border-color: #b34a4a;
+        box-shadow: 0 4px 0 #8f3939;
+      }
+      .option-btn.disabled {
+        pointer-events: none;
+        opacity: 0.8;
+      }
+      .option-btn.selected {
+        outline: 3px solid #7b8f6b;
+        outline-offset: 2px;
+      }
+
+      .feedback {
+        background: #f3eee4;
+        border-radius: 28px;
+        padding: 14px 18px;
+        margin: 16px 0 12px;
+        font-size: 1rem;
+        line-height: 1.5;
+        border-left: 6px solid #8faa7a;
+        color: #1f2e1b;
+        min-height: 60px;
+      }
+
+      .action-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .nav-btn {
+        background: #d4c5ad;
+        border: none;
+        border-radius: 60px;
+        padding: 12px 28px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1d2e1a;
+        box-shadow: 0 4px 0 #a49278;
+        cursor: pointer;
+        transition: 0.04s linear;
+        border: 1px solid #c0ae92;
+        touch-action: manipulation;
+        min-height: 56px;
+        min-width: 100px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 0px 0 #a49278;
+      }
+      .nav-btn:disabled {
+        opacity: 0.4;
+        transform: translateY(4px);
+        box-shadow: 0 0px 0 #a49278;
+        pointer-events: none;
+      }
+
+      .result-area {
+        background: #f1eee7;
+        border-radius: 48px;
+        padding: 20px 16px;
+        text-align: center;
+        margin-top: 12px;
+        border: 2px solid #b7a68b;
+      }
+      .result-area h2 {
+        font-size: 1.8rem;
+        color: #1e3f1b;
+      }
+      .result-area p {
+        font-size: 1.2rem;
+      }
+
+      @media (max-width: 480px) {
+        .animal-card {
+          padding: 20px 14px 24px;
+          border-radius: 48px;
+        }
+        h1 {
+          font-size: 1.6rem;
+          padding: 0 16px 0 14px;
+        }
+        .sentence {
+          font-size: 1.3rem;
+        }
+        .option-btn {
+          font-size: 1.1rem;
+          min-height: 54px;
+          padding: 12px 8px;
+          flex: 1 1 100px;
+        }
+        .timer-box {
+          font-size: 1.2rem;
+          padding: 4px 14px;
+        }
+        .nav-btn {
+          font-size: 1rem;
+          padding: 10px 18px;
+          min-width: 80px;
+          min-height: 48px;
+        }
+        .feedback {
+          font-size: 0.95rem;
+        }
+      }
+      @media (max-width: 360px) {
+        .sentence {
+          font-size: 1.1rem;
+        }
+        .option-btn {
+          font-size: 1rem;
+          min-height: 48px;
+        }
+        .top-bar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 6px;
+        }
+        .timer-box,
+        .progress-text {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animal-card" id="app">
+      <div class="top-bar">
+        <div class="timer-box" id="timerDisplay">05:00</div>
+        <div class="progress-text" id="progressDisplay">1 / 6</div>
+      </div>
+
+      <h1>Comparative adjectives</h1>
+
+      <div class="rule-box">
+        <p><strong>One syllable:</strong> adj + “er” (smaller / nicer)</p>
+        <p><strong>Two+ syllables:</strong> “more” adj (more modern)</p>
+        <p>
+          <strong>Two syllables ending -y:</strong> adj -y + “ier” (messier)
+        </p>
+        <p><strong>Irregular:</strong> good → better, bad → worse</p>
+      </div>
+
+      <div id="questionContainer">
+        <div class="question-card" id="card">
+          <div class="sentence" id="sentenceText"></div>
+          <button class="listen-btn" id="listenBtn">🔊 Listen</button>
+          <div class="options" id="optionsContainer"></div>
+          <div class="feedback" id="feedbackArea">
+            Выберите вариант и нажмите «Check».
+          </div>
+          <div class="action-row">
+            <button class="nav-btn" id="prevBtn">◀ Prev</button>
+            <button class="nav-btn" id="checkBtn">✅ Check</button>
+            <button class="nav-btn" id="nextBtn">Next ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultContainer" style="display: none" class="result-area">
+        <h2>🏆 Результат</h2>
+        <p id="resultText"></p>
+        <p id="timeSpentText"></p>
+        <button class="nav-btn" id="resetBtn" style="margin-top: 12px">
+          🔄 Начать заново
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ---------- ЗАДАНИЯ (с иконками животных) ----------
+        const TASKS = [
+          {
+            sentence: "A 🐆 cheetah is ______ than a 🦁 lion.",
+            correct: "faster",
+            wrong: "more fast",
+            explanation:
+              "One syllable adjective – comparative form adjective +”er”.",
+          },
+          {
+            sentence: "A 🐯 tiger is ______ than a 🐼 panda.",
+            correct: "more dangerous",
+            wrong: "dangerouser",
+            explanation:
+              "Two or more syllable adjective – comparative form “more” adjective.",
+          },
+          {
+            sentence: "A 🐦 bird is ______ than a 🐊 crocodile.",
+            correct: "prettier",
+            wrong: "more pretty",
+            explanation:
+              "Two syllable adjective ending with “y” – comparative form adjective - “y” + “ier”.",
+          },
+          {
+            sentence: "A 🦜 parrot is ______ than a 🐍 snake.",
+            correct: "more talkative",
+            wrong: "talkativer",
+            explanation:
+              "Two or more syllable adjective – comparative form “more” adjective.",
+          },
+          {
+            sentence: "An 🐘 elephant is ______ than a 🦫 beaver.",
+            correct: "bigger",
+            wrong: "more big",
+            explanation:
+              "One syllable adjective – comparative form adjective +”er”.",
+          },
+          {
+            sentence: "A 🐒 monkey climbs ______ than a 🐦 bird.",
+            correct: "better",
+            wrong: "more good",
+            explanation:
+              "Irregular adjective “good” – comparative form “better”.",
+          },
+        ];
+
+        // ---------- СОСТОЯНИЕ ----------
+        let shuffledTasks = [];
+        let currentIndex = 0;
+        let userAnswers = []; // boolean[] correct/incorrect
+        let selectedOption = null; // 'left' or 'right'
+        let isAnswered = false;
+        let timerInterval = null;
+        let timeLeft = 300;
+        let isFinished = false;
+        let startTimestamp = Date.now();
+        let elapsedSeconds = 0;
+
+        // DOM
+        const sentenceEl = document.getElementById("sentenceText");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const feedbackArea = document.getElementById("feedbackArea");
+        const checkBtn = document.getElementById("checkBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const prevBtn = document.getElementById("prevBtn");
+        const progressDisplay = document.getElementById("progressDisplay");
+        const timerDisplay = document.getElementById("timerDisplay");
+        const questionContainer = document.getElementById("questionContainer");
+        const resultContainer = document.getElementById("resultContainer");
+        const resultText = document.getElementById("resultText");
+        const timeSpentText = document.getElementById("timeSpentText");
+        const resetBtn = document.getElementById("resetBtn");
+        const listenBtn = document.getElementById("listenBtn");
+
+        // ---------- ИНИЦИАЛИЗАЦИЯ ----------
+        function shuffleArray(arr) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        }
+
+        function initGame() {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          shuffledTasks = shuffleArray([...TASKS]);
+          currentIndex = 0;
+          userAnswers = new Array(shuffledTasks.length).fill(null);
+          selectedOption = null;
+          isAnswered = false;
+          isFinished = false;
+          timeLeft = 300;
+          elapsedSeconds = 0;
+          startTimestamp = Date.now();
+          updateTimerDisplay();
+          resultContainer.style.display = "none";
+          questionContainer.style.display = "block";
+          renderQuestion(currentIndex);
+          startTimer();
+          enableDisableNav();
+        }
+
+        // ТАЙМЕР
+        function startTimer() {
+          if (timerInterval) clearInterval(timerInterval);
+          timerInterval = setInterval(() => {
+            if (isFinished) {
+              clearInterval(timerInterval);
+              return;
+            }
+            timeLeft -= 1;
+            elapsedSeconds = 300 - timeLeft;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              finishGame(true);
+            }
+          }, 1000);
+        }
+
+        function updateTimerDisplay() {
+          const mins = Math.floor(timeLeft / 60);
+          const secs = timeLeft % 60;
+          timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        // ОТРИСОВКА ЗАДАНИЯ
+        function renderQuestion(index) {
+          const task = shuffledTasks[index];
+          if (!task) return;
+
+          // Вставляем предложение с эмодзи животных (уже в тексте)
+          sentenceEl.innerHTML = task.sentence.replace(
+            "______",
+            '<span class="blank">______</span>',
+          );
+
+          // Кнопки вариантов в случайном порядке
+          const leftVal = Math.random() < 0.5 ? task.correct : task.wrong;
+          const rightVal = leftVal === task.correct ? task.wrong : task.correct;
+          const leftIsCorrect = leftVal === task.correct;
+
+          optionsContainer.innerHTML = "";
+          const btnLeft = document.createElement("button");
+          btnLeft.className = "option-btn";
+          btnLeft.textContent = leftVal;
+          btnLeft.dataset.correct = leftIsCorrect ? "true" : "false";
+          btnLeft.dataset.side = "left";
+
+          const btnRight = document.createElement("button");
+          btnRight.className = "option-btn";
+          btnRight.textContent = rightVal;
+          btnRight.dataset.correct = !leftIsCorrect ? "true" : "false";
+          btnRight.dataset.side = "right";
+
+          optionsContainer.appendChild(btnLeft);
+          optionsContainer.appendChild(btnRight);
+
+          // Сброс подсветки
+          document.querySelectorAll(".option-btn").forEach((b) => {
+            b.classList.remove("correct", "wrong", "disabled", "selected");
+          });
+          feedbackArea.textContent = "Выберите вариант и нажмите «Check».";
+          selectedOption = null;
+          isAnswered = false;
+
+          // Если уже был ответ на это задание — восстановить
+          const prevAns = userAnswers[index];
+          if (prevAns !== null) {
+            const btns = document.querySelectorAll(".option-btn");
+            btns.forEach((b) => {
+              const isCorrect = b.dataset.correct === "true";
+              if (
+                (prevAns === true && isCorrect) ||
+                (prevAns === false && !isCorrect)
+              ) {
+                b.classList.add(prevAns ? "correct" : "wrong");
+              }
+              b.classList.add("disabled");
+            });
+            isAnswered = true;
+            const correctAnswer = shuffledTasks[index].correct;
+            feedbackArea.textContent = prevAns
+              ? "✅ Верно! " + shuffledTasks[index].explanation
+              : "❌ Неверно. " + shuffledTasks[index].explanation;
+          }
+
+          progressDisplay.textContent = `${index + 1} / ${shuffledTasks.length}`;
+          enableDisableNav();
+        }
+
+        // ПРОВЕРКА (исправленная логика)
+        function handleCheck() {
+          if (isFinished) return;
+          if (isAnswered) {
+            feedbackArea.textContent =
+              "Это задание уже проверено. Нажмите Next →";
+            return;
+          }
+
+          // Находим выбранный элемент
+          const selected = document.querySelector(".option-btn.selected");
+          if (!selected) {
+            feedbackArea.textContent = "Выберите один из вариантов!";
+            return;
+          }
+
+          // Определяем правильность строго по data-атрибуту
+          const isCorrect = selected.dataset.correct === "true";
+          const task = shuffledTasks[currentIndex];
+
+          // Подсвечиваем все кнопки
+          document.querySelectorAll(".option-btn").forEach((b) => {
+            b.classList.add("disabled");
+            if (b.dataset.correct === "true") {
+              b.classList.add("correct");
+            } else {
+              b.classList.add("wrong");
+            }
+          });
+
+          // Дополнительно подсвечиваем выбранный (если он неверный, он уже wrong)
+          isAnswered = true;
+          userAnswers[currentIndex] = isCorrect;
+
+          feedbackArea.textContent = isCorrect
+            ? "✅ Верно! " + task.explanation
+            : "❌ Неверно. " + task.explanation;
+
+          enableDisableNav();
+        }
+
+        // Навигация
+        function goToNext() {
+          if (isFinished) return;
+          if (!isAnswered && userAnswers[currentIndex] === null) {
+            feedbackArea.textContent = "Сначала проверьте ответ (Check)";
+            return;
+          }
+          if (currentIndex < shuffledTasks.length - 1) {
+            currentIndex++;
+            renderQuestion(currentIndex);
+          } else {
+            finishGame(false);
+          }
+        }
+
+        function goToPrev() {
+          if (isFinished) return;
+          if (currentIndex > 0) {
+            currentIndex--;
+            renderQuestion(currentIndex);
+          }
+        }
+
+        function enableDisableNav() {
+          prevBtn.disabled = currentIndex === 0 || isFinished;
+          nextBtn.disabled = isFinished;
+          checkBtn.disabled = isAnswered || isFinished;
+        }
+
+        // Завершение
+        function finishGame(timeout = false) {
+          if (isFinished) return;
+          isFinished = true;
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          questionContainer.style.display = "none";
+          resultContainer.style.display = "block";
+
+          const total = shuffledTasks.length;
+          let correctCount = 0;
+          for (let i = 0; i < total; i++) {
+            if (userAnswers[i] === true) correctCount++;
+          }
+          const timeSpent = 300 - timeLeft;
+          const mins = Math.floor(timeSpent / 60);
+          const secs = timeSpent % 60;
+          timeSpentText.textContent = `⏱️ Затраченное время: ${mins}м ${secs}с`;
+
+          if (timeout) {
+            resultText.innerHTML = `⏰ Время вышло! Вы ответили на ${total - userAnswers.filter((a) => a !== null).length} пропущенных. <br> Правильных ответов: ${correctCount} из ${total}`;
+          } else {
+            resultText.innerHTML = `🎯 Правильных ответов: ${correctCount} из ${total}`;
+          }
+        }
+
+        // Сброс
+        function resetGame() {
+          if (timerInterval) clearInterval(timerInterval);
+          initGame();
+        }
+
+        // ---------- ОЗВУЧКА ----------
+        function speakSentence() {
+          const task = shuffledTasks[currentIndex];
+          if (!task) return;
+          // Убираем эмодзи для озвучки
+          const cleanSentence = task.sentence
+            .replace(/[🦁🐆🐯🐼🐦🐊🦜🐍🐘🦫🐒]/g, "")
+            .trim();
+          const fullText = cleanSentence.replace("______", task.correct);
+          if (window.speechSynthesis) {
+            const utterance = new SpeechSynthesisUtterance(fullText);
+            utterance.lang = "en-US";
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+          } else {
+            alert("Ваш браузер не поддерживает Speech Synthesis");
+          }
+        }
+
+        // ---------- КЛАВИАТУРА ----------
+        function onKey(e) {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            goToNext();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            goToPrev();
+          }
+        }
+
+        // ---------- ПОДПИСКИ ----------
+        checkBtn.addEventListener("click", handleCheck);
+        nextBtn.addEventListener("click", goToNext);
+        prevBtn.addEventListener("click", goToPrev);
+        resetBtn.addEventListener("click", resetGame);
+        listenBtn.addEventListener("click", speakSentence);
+        document.addEventListener("keydown", onKey);
+
+        // Обработка выбора опции
+        optionsContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".option-btn");
+          if (!btn) return;
+          if (isAnswered || isFinished) return;
+          document
+            .querySelectorAll(".option-btn")
+            .forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+
+        // Старт
+        initGame();
+      })();
+    </script>
+  </body>
+</html>
